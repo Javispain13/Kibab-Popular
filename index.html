@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b3825">
+  <title>Kibab Popular | KP</title>
+  <style>
+    :root {
+      --brown: #5b3825;
+      --brown-dark: #2b1b14;
+      --brown-mid: #805638;
+      --cream: #f5eadb;
+      --sand: #dfc5a5;
+      --gold: #d7ad72;
+      --ink: #241811;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eee3d5;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    .hero {
+      min-height: 570px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 78% 25%, rgba(215,173,114,.2), transparent 26%),
+        linear-gradient(135deg, rgba(35,21,14,.97), rgba(91,56,37,.94)),
+        var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px; height: 340px;
+      border: 1px solid rgba(245,234,219,.12);
+      border-radius: 50%;
+    }
+    .hero::before { top: -190px; left: -100px; }
+    .hero::after { bottom: -220px; right: -80px; width: 460px; height: 460px; }
+    .hero-inner { max-width: 850px; position: relative; z-index: 1; }
+    .monogram {
+      width: 112px; height: 112px; margin: 0 auto 24px;
+      display: grid; place-items: center;
+      border: 3px solid var(--gold); border-radius: 50%;
+      color: var(--gold); font: bold 34px Arial, sans-serif;
+      letter-spacing: -3px;
+      box-shadow: 0 0 0 8px rgba(215,173,114,.08);
+    }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: .28em;
+      color: var(--gold); font: bold 12px Arial, sans-serif;
+    }
+    h1 { font: bold clamp(42px, 8vw, 78px)/1.02 Arial, sans-serif; margin: 15px 0; }
+    .subtitle { font: 18px Arial, sans-serif; color: #ead9c5; }
+    .slogan {
+      display: inline-block; margin-top: 30px; padding: 12px 22px;
+      border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+      color: var(--gold); font-size: 19px; font-style: italic;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+      padding: 13px 15px; background: rgba(43,27,20,.97);
+      backdrop-filter: blur(8px);
+    }
+    nav a {
+      color: var(--cream); text-decoration: none; padding: 7px 13px;
+      border-radius: 3px; font: bold 12px Arial, sans-serif;
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    nav a:hover { background: var(--brown-mid); }
+    main { max-width: 1050px; margin: auto; padding: 65px 22px; }
+    section { margin-bottom: 76px; scroll-margin-top: 80px; }
+    .section-label {
+      color: var(--brown-mid); text-transform: uppercase; letter-spacing: .2em;
+      font: bold 11px Arial, sans-serif;
+    }
+    h2 { color: var(--brown-dark); font: bold clamp(29px, 5vw, 42px) Arial, sans-serif; margin: 8px 0 25px; }
+    .intro {
+      max-width: 760px; font-size: 19px; color: #574235;
+    }
+    .team {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;
+    }
+    .person {
+      background: var(--cream); border: 1px solid #d8c2a8;
+      border-top: 4px solid var(--brown-mid); padding: 23px; border-radius: 5px;
+      box-shadow: 0 8px 22px rgba(57,35,22,.06);
+    }
+    .person .role { color: var(--brown-mid); font: bold 11px Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .person h3 { margin: 8px 0 2px; font: bold 25px Arial, sans-serif; color: var(--brown-dark); }
+    .person p { margin: 0; color: #705b49; }
+    .members {
+      margin-top: 18px; padding: 20px 23px; background: #e4d2bd;
+      border-left: 4px solid var(--gold); border-radius: 3px;
+    }
+    .members strong { color: var(--brown-dark); }
+    .proposals { display: grid; gap: 15px; }
+    .proposal {
+      display: grid; grid-template-columns: 54px 1fr; gap: 17px;
+      background: var(--cream); border: 1px solid #ddc9b2; border-radius: 5px;
+      padding: 22px; align-items: start;
+    }
+    .number {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: var(--brown); color: var(--cream); border-radius: 50%;
+      font: bold 20px Arial, sans-serif;
+    }
+    .proposal h3 { margin: 0 0 5px; color: var(--brown-dark); font: bold 19px Arial, sans-serif; }
+    .proposal p { margin: 0; color: #5c493a; }
+    .note {
+      margin-top: 18px; padding: 15px 18px; border-left: 3px solid var(--brown-mid);
+      background: #e5d6c5; color: #594637; font-size: 14px;
+    }
+    .closing {
+      text-align: center; background: var(--brown-dark); color: var(--cream);
+      padding: 48px 25px; border-radius: 7px;
+    }
+    .closing h2 { color: var(--gold); margin-bottom: 12px; }
+    .closing p { max-width: 650px; margin: auto; color: #ead9c5; }
+    footer { text-align: center; padding: 25px; color: #e8d8c7; background: #21150f; font: 12px Arial, sans-serif; }
+    @media (max-width: 520px) {
+      .proposal { grid-template-columns: 42px 1fr; gap: 12px; padding: 17px; }
+      .number { width: 40px; height: 40px; }
+      nav { gap: 2px; }
+      nav a { padding: 7px 9px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="monogram">KP</div>
+      <div class="eyebrow">Partido político · Shawarmaland</div>
+      <h1>Kibab Popular</h1>
+      <div class="subtitle">Un servidor más justo, más vivo y con diversión para todos.</div>
+      <div class="slogan">«Por un servidor mejor y mixto, solo carne»</div>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <a href="#partido">El partido</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#propuestas">Propuestas</a>
+  </nav>
+
+  <main>
+    <section id="partido">
+      <div class="section-label">Nuestra idea</div>
+      <h2>Un servidor para todos</h2>
+      <p class="intro">
+        Kibab Popular (KP) nace con la intención de construir un Shawarmaland más justo,
+        con más oportunidades para los ciudadanos y una ciudad cada vez más completa.
+        Queremos mejorar el roleo sin quitarle al servidor lo más importante: pasarlo bien.
+      </p>
+    </section>
+
+    <section id="equipo">
+      <div class="section-label">Las personas detrás del proyecto</div>
+      <h2>El equipo de KP</h2>
+      <div class="team">
+        <article class="person">
+          <div class="role">Presidenta</div>
+          <h3>Ana (Awa)</h3>
+          <p>Candidata a la presidencia del servidor</p>
+        </article>
+        <article class="person">
+          <div class="role">Vicepresidenta</div>
+          <h3>Ainhoa (Anix)</h3>
+          <p>Junto a la presidencia, impulsará las propuestas del partido</p>
+        </article>
+      </div>
+      <div class="members">
+        <strong>Socios:</strong> Javi, Gonzalo y Paula.
+        <br><strong>Próximamente:</strong> Samuel.
+      </div>
+    </section>
+
+    <section id="propuestas">
+      <div class="section-label">Nuestro programa electoral</div>
+      <h2>Las propuestas</h2>
+      <div class="proposals">
+        <article class="proposal">
+          <div class="number">1</div>
+          <div>
+            <h3>Un servidor más justo</h3>
+            <p>Queremos un servidor más justo para todos, pero sin quitarle la diversión. Mejorar las cosas no significa perder el buen ambiente.</p>
+          </div>
+        </article>
+        <article class="proposal">
+          <div class="number">2</div>
+          <div>
+            <h3>Ocio para todos</h3>
+            <p>Proponemos crear nuevos espacios de ocio gratuitos para que los ciudadanos tengan más lugares donde reunirse, divertirse y hacer roleo.</p>
+          </div>
+        </article>
+        <article class="proposal">
+          <div class="number">3</div>
+          <div>
+            <h3>Ayuda para construir tu vivienda</h3>
+            <p>Si necesitas ayuda para construir tu casa, Ana y Ainhoa se ofrecen a echarte una mano. Solo tendrás que aportar los materiales; si hace falta, también te ayudarán a conseguirlos. ¡La vivienda es un derecho!</p>
+          </div>
+        </article>
+        <article class="proposal">
+          <div class="number">4</div>
+          <div>
+            <h3>Más construcciones, mejor ciudad</h3>
+            <p>Impulsaremos nuevas construcciones y edificios para conseguir una ciudad más realista, con más vida y mejores posibilidades de roleo.</p>
+          </div>
+        </article>
+        <article class="proposal">
+          <div class="number">5</div>
+          <div>
+            <h3>Una tienda de materiales asequibles</h3>
+            <p>Proponemos abrir una tienda con materiales básicos a precios muy asequibles. Así se acabará eso de pasar cinco horas en la mina por necesidad: ¡a minar por diversión!</p>
+          </div>
+        </article>
+      </div>
+      <p class="note">
+        Las propuestas relacionadas con contenido adulto o sexual quedan fuera de esta página.
+        El programa se centra en actividades de ocio aptas para la comunidad y en mejorar el servidor.
+      </p>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">Kibab Popular · KP</div>
+      <h2>Por un Shawarmaland mejor</h2>
+      <p>Más oportunidades, más construcciones y una ciudad en la que todos puedan disfrutar del servidor.</p>
+    </section>
+  </main>
+
+  <footer>KP · Kibab Popular · Shawarmaland</footer>
+</body>
+</html>
